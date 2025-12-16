@@ -1,0 +1,56 @@
+<!-- Get a list of available configurations -->
+    git config --list
+    git config -l
+<!-- 
+Shows all Git configuration settings currently applied.
+This includes username, email, editor, and other Git options.
+-->
+
+<!-- Explore git manual config -->
+    git help config
+<!--
+Opens the Git manual page for configuration.
+Useful to understand all available config options and how they work.
+-->
+
+<!-- Get the user name and email -->
+    git config --global user.name
+    git config --global user.email
+<!--
+Displays the globally configured username and email.
+These values are used in every commit you make.
+-->
+
+<!-- Set user name and email -->
+    git config --global user.name "username"
+    git config --global user.email "email"
+<!--
+Sets your global Git identity.
+Git uses this name and email to identify you as the author of commits.
+-->
+
+<!-- Know where git get the data -->
+    git config -l --show-origin
+<!--
+Shows all configuration values and the file they come from.
+Helps you know whether settings are from system, global, or local config.
+-->
+
+<!-- Remove a configuration data -->
+    git config --global --unset config_name
+<!--
+Removes a specific configuration value from the global config file.
+-->
+
+<!-- Example -->
+    git config --global --unset user.email
+<!--
+Deletes the global email configuration.
+-->
+
+<!-- Edit config file from an editor -->
+    git config --global --edit
+<!--
+Opens the global Git configuration file in your default text editor.
+Allows you to edit settings manually.
+-->

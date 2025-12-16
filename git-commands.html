@@ -1,0 +1,366 @@
+<!-- ============================= -->
+<!-- Repository & Project Setup -->
+<!-- ============================= -->
+
+<!-- Clone a remote repository to your local machine -->
+git clone "repo_link"
+<!--
+Downloads a full copy of a remote repository (GitHub, GitLab, etc.)
+Creates a new folder with all project files and Git history.
+-->
+
+<!-- Initialize an empty Git repository in your project -->
+git init
+<!--
+Starts Git tracking in the current folder.
+Use this when creating a new project from scratch.
+-->
+
+<!-- Add a remote repository (origin) -->
+git remote add origin "your_repo_link"
+<!--
+Links your local repository to a remote repository.
+The name "origin" is the default remote name.
+-->
+
+<!-- List all connected remote repositories -->
+git remote -v
+<!--
+Shows remote names and their URLs (fetch & push).
+-->
+
+<!-- ============================= -->
+<!-- Project Status & Tracking -->
+<!-- ============================= -->
+
+<!-- Check the current status of your project -->
+git status
+<!--
+Shows modified files, staged files, and untracked files.
+Helps you know what is ready to be committed.
+-->
+
+<!-- Add files to the staging area -->
+git add "file_name"
+<!--
+Stages a specific file to be included in the next commit.
+-->
+
+<!-- Add all unstaged files to the staging area -->
+git add *
+<!--
+Stages all modified and new files at once.
+-->
+
+<!-- Remove a file from the staging area -->
+git reset HEAD "file_name"
+<!--
+Unstages the file but keeps the changes in your working directory.
+-->
+
+<!-- ============================= -->
+<!-- Saving Changes -->
+<!-- ============================= -->
+
+<!-- Save your changes to the local repository -->
+git commit -m "meaningful commit message"
+<!--
+Creates a snapshot of staged changes.
+Always write clear messages describing what changed.
+-->
+
+<!-- ============================= -->
+<!-- Branch Management -->
+<!-- ============================= -->
+
+<!-- List all branches in the repository -->
+git branch
+<!--
+Shows available branches.
+The current branch is marked with (*).
+-->
+
+<!-- Create a new branch -->
+git branch branch-name
+<!--
+Creates a new branch without switching to it.
+-->
+
+<!-- Switch to an existing branch -->
+git checkout branch-name
+<!--
+Moves you to the selected branch.
+-->
+
+<!-- Create a new branch and switch to it -->
+git checkout -b branch-name
+<!--
+Creates and enters a new branch in one command.
+-->
+
+<!-- Rename the current branch -->
+git branch -m new-name
+<!--
+Changes the name of the current branch.
+-->
+
+<!-- Delete a branch -->
+git branch -d branch-name
+<!--
+Deletes the branch only if it is fully merged (safe delete).
+-->
+
+<!-- Force delete a branch -->
+git branch -D branch-name
+<!--
+Deletes the branch even if it is not merged.
+Use with caution.
+-->
+
+<!-- Merge a feature branch into the current branch -->
+git merge feature-branch-name
+<!--
+Combines changes from another branch into the current branch.
+Usually used to merge feature branches into main.
+-->
+
+<!-- ============================= -->
+<!-- Remote Collaboration -->
+<!-- ============================= -->
+
+<!-- Push changes to a remote repository -->
+git push remoteName branchName
+<!--
+Uploads local commits to the remote repository.
+-->
+
+<!-- Example -->
+git push origin main
+<!--
+Pushes the main branch to GitHub.
+-->
+
+<!-- Pull changes from a remote repository -->
+git pull remoteName
+<!--
+Downloads and merges changes from remote to local.
+-->
+
+<!-- Example -->
+git pull origin
+<!--
+Updates your local branch with the latest remote changes.
+-->
+
+<!-- Push a feature branch to the remote repository -->
+git push origin feature-branch-name
+<!--
+Makes your feature branch available on GitHub.
+-->
+
+<!-- ============================= -->
+<!-- SSH & Security -->
+<!-- ============================= -->
+
+<!-- Generate an SSH key -->
+ssh-keygen -t rsa -b 4096 -C "your_email"
+<!--
+Creates a secure SSH key for authentication.
+-t : type of encryption algorithm
+rsa : Rivest–Shamir–Adleman algorithm
+-b : key size (4096 bits for strong security)
+-->
+
+<!-- Test SSH connection with GitHub -->
+ssh -T git@github.com
+<!--
+Checks if your SSH key is correctly registered.
+-->
+
+<!-- ============================= -->
+<!-- File Utilities -->
+<!-- ============================= -->
+
+<!-- Display the content of a file -->
+cat "file_path"
+<!--
+Prints the content of the file in the terminal.
+-->
+
+<!-- ============================= -->
+<!-- Git Aliases -->
+<!-- ============================= -->
+
+<!-- Create a shortcut (alias) for a Git command -->
+git config --global alias.st status
+<!--
+Creates a short command:
+git st → git status
+-->
+
+<!-- Alias for commands with spaces -->
+git config --global alias.cm "commit -m"
+<!--
+Allows:
+git cm "message"
+-->
+
+<!-- Tip -->
+<!--
+Search for common Git aliases to speed up your daily workflow.
+-->
+
+<!-- ============================= -->
+<!-- Stash (Temporary Storage) -->
+<!-- ============================= -->
+
+<!-- Save unfinished changes temporarily -->
+git stash
+<!--
+Hides uncommitted changes without deleting them.
+-->
+
+<!-- List all stashed changes -->
+git stash list
+<!--
+Shows all saved stashes with their index numbers.
+-->
+
+<!-- Save stash with a custom name -->
+git stash save "stash message"
+<!--
+Helps identify stashes easily.
+-->
+
+<!-- Restore the latest stash and remove it from the list -->
+git stash pop
+<!--
+Applies the stash and deletes it.
+-->
+
+<!-- Apply a stash without deleting it -->
+git stash apply
+<!--
+Restores changes but keeps the stash.
+-->
+
+<!-- Apply or pop a specific stash -->
+git stash pop stash@{stash-number}
+git stash apply stash@{stash-number}
+<!--
+Restores a specific stash by index.
+-->
+
+<!-- Delete a specific stash -->
+git stash drop stash@{stash-number}
+<!--
+Removes the stash permanently.
+-->
+
+<!-- Show stash details -->
+git stash show
+git stash show stash@{stash-number}
+<!--
+Displays the files and changes stored in a stash.
+-->
+
+<!-- ============================= -->
+<!-- Undoing & Cleaning Changes -->
+<!-- ============================= -->
+
+<!-- Remove a file from the staging area -->
+git restore --staged "file_name"
+<!--
+Unstages the file without deleting or modifying its content.
+The changes remain in your working directory.
+-->
+
+<!-- Preview untracked files to be removed -->
+git clean -n
+<!--
+Shows which untracked files would be deleted.
+-n means dry run (no files are actually removed).
+-->
+
+<!-- ============================= -->
+<!-- Commit History -->
+<!-- ============================= -->
+
+<!-- Show commit history -->
+git log
+<!--
+Displays a list of commits with:
+- commit hash
+- author
+- date
+- commit message
+-->
+
+<!-- ============================= -->
+<!-- Resetting Commits -->
+<!-- ============================= -->
+
+<!-- Reset project to a specific commit -->
+git reset --hard "commit-hash"
+<!--
+Moves HEAD to the specified commit.
+Deletes all commits and changes made after that commit.
+Use with caution.
+-->
+
+<!-- Important -->
+<!--
+To delete multiple commits, reset HEAD to the last commit
+you want to keep.
+-->
+
+<!-- ============================= -->
+<!-- Tags (Versions & Releases) -->
+<!-- ============================= -->
+
+<!-- List all tags -->
+git tag
+<!--
+Shows all tags in the repository.
+Tags are usually used for versions (v1.0, v2.0, etc.).
+-->
+
+<!-- Create a lightweight tag -->
+git tag tag-name
+<!--
+Creates a simple tag pointing to the current commit.
+-->
+
+<!-- Create an annotated tag -->
+git tag -a tag-name -m "tag description"
+<!--
+Creates a tag with:
+- message
+- author
+- date
+Recommended for releases.
+-->
+
+<!-- Push a tag to remote repository -->
+git push origin tag-name
+<!--
+Uploads the tag to the remote repository.
+-->
+
+<!-- Search for a tag -->
+git tag -l "tag-name"
+<!--
+Finds tags that match the given pattern.
+-->
+
+<!-- Delete a tag locally -->
+git tag -d tag-name
+<!--
+Removes the tag from your local repository.
+-->
+
+<!-- Delete a tag from remote repository -->
+git push origin --delete tag-name
+<!--
+Removes the tag from the remote repository.
+-->
